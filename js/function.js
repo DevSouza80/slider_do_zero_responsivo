@@ -1,31 +1,57 @@
 $(function(){
 
-  $(window).scroll(function(){
+    var indiceAtual = 0;
+    var indiceMaximo = $('.slider img').length;
+    var delay = 5000;
 
-    var windowOffY = $(window).scrollTop();
-    var windowHeight = $(window).height();
+    initSlider();
+    cliqueSlider();
 
-    $('.sessao').each(function(){
+    function initSlider(){
+        for(var i = 0; i < indiceMaximo; i++){
 
-      var elOffY = $(this).offset().top;
+            if(i == 0){
+                $('.bullets-nav').append('<span style="background:#069;"></span>');
+            }else{
+                $('.bullets-nav').append('<span></span>');
+            }
 
-      if(elOffY + 30 < (windowOffY + windowHeight) &&
-         elOffY + 30 + $(this).height() > windowOffY){
+        }
 
-        // Remove destaque de todos
-        $('nav a').css('border-bottom', '0');
+        $('.slider img').eq(0).fadeIn();
 
-        // Pega o target da seção
-        var target = $(this).attr('target');
+        setInterval(function(){
+            alternarSlider();
+        },delay);
+    }
 
-        // Aplica destaque no menu correspondente
-        $('.' + target).css('border-bottom', '2px solid #333');
+    function cliqueSlider(){
+        $('.bullets-nav span').click(function(){
+            $('.slider img').eq(indiceAtual).stop().fadeOut(2000);
 
-        return;
-      }
+            indiceAtual = $(this).index();
 
-    });
+            $('.slider img').eq(indiceAtual).stop().fadeIn(2000);
 
-  });
+            $('.bullets-nav span').css('background-color','#ccc');
+            $(this).css('background-color','#069');
+        });
+    }
+
+    function alternarSlider(){
+
+        $('.slider img').eq(indiceAtual).stop().fadeOut(2000);
+
+        indiceAtual+=1;
+
+        if(indiceAtual == indiceMaximo)
+            indiceAtual = 0;
+
+        $('.bullets-nav span').css('background-color','#ccc');
+
+        $('.bullets-nav span').eq(indiceAtual).css('background-color','#069');
+
+        $('.slider img').eq(indiceAtual).stop().fadeIn(2000);
+    }
 
 });
