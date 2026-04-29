@@ -1,51 +1,48 @@
 *{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-html, body{
-  height: 100%;
-  font-family: Arial, sans-serif;
+html,body{
+    height:100%;
 }
 
-/* MENU */
-nav{
-  position: fixed;
-  top: 0;
-  width: 100%;
-  text-align: center;
-  padding: 20px 0;
-  background: rgb(210,210,210);
-  z-index: 1000;
+.slider{
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 80%;
+    max-height: 700px;
+    /*background-color:#CCC;*/
+    margin: 0 auto;
 }
 
-nav ul{
-  list-style: none;
+.slider img{
+    display: none;
+    left: 50%;
+    top: 50%;
+    transform:translate(-50%,-50%);
+    -ms-transform:translate(-50%,-50%);
+    position: absolute;
+    max-width: 100%;
+    max-height: 100%;
 }
 
-nav ul li{
-  display: inline-block;
-  margin: 0 15px;
+.bullets-nav{
+    position: absolute;
+    left: 50%;
+    bottom:10px;
+    z-index: 999;
+    transform:translateX(-50%);
+    -ms-transform:translateX(-50%);
 }
 
-nav ul li a{
-  text-decoration: none;
-  color: #333;
-  font-size: 16px;
-  text-transform: uppercase;
-  padding-bottom: 5px;
-}
-
-/* CONTAINER */
-.container{
-  position: relative;
-  margin-top: 80px;
-}
-
-/* SESSÕES */
-.sessao{
-  min-height: 100vh;
-  padding: 30px 2%;
-  border-bottom: 1px solid #ccc;
+.bullets-nav span{
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background-color: #ccc;
+    cursor: pointer;
+    margin:0 20px;
 }
